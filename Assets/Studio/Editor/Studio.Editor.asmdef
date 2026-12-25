@@ -1,0 +1,13 @@
+{
+    "name": "Studio.Editor",
+    "rootNamespace": "Studio",
+    "references": [
+        "Studio.Runtime",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Core.Editor",
+        "Unity.RenderPipelines.HighDefinition.Runtime",
+        "Unity.RenderPipelines.HighDefinition.Editor"
+    ],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

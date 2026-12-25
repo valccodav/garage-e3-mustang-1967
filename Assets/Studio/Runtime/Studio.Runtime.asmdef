@@ -1,0 +1,9 @@
+{
+    "name": "Studio.Runtime",
+    "rootNamespace": "Studio",
+    "references": [
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.HighDefinition.Runtime"
+    ],
+    "autoReferenced": true
+}

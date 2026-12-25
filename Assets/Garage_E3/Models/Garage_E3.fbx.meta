@@ -1,0 +1,390 @@
+fileFormatVersion: 2
+guid: bf862394fc1d5954caae0e04a7373bf4
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_AirHose
+    second: {fileID: 2100000, guid: d835ae52571698448b9103efc6d6aab1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_AirHose_Far
+    second: {fileID: 2100000, guid: db0fd501136c36b4e9b0cca7b3233b10, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_BackWall
+    second: {fileID: 2100000, guid: 7de5a23800e042648acac25375f76c2d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Bench
+    second: {fileID: 2100000, guid: be4bfe0975aa6bc40966d4da941471bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Bench_Far
+    second: {fileID: 2100000, guid: 8105dff52b0ede741be6b603821c37f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Bin
+    second: {fileID: 2100000, guid: 20b398f0389cf61468cc2f9646ed007c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Bin_Far
+    second: {fileID: 2100000, guid: 4c239ab05e25ca74f83571ac3862f337, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_CameraCutaway
+    second: {fileID: 2100000, guid: 98854b41191fe9d4dafd5d555999c7c0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Compressor
+    second: {fileID: 2100000, guid: 9ea5b252e58bd624c972fcbf0f55186d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Compressor_Far
+    second: {fileID: 2100000, guid: 59827aeedc0af3a4abd4250d7416fadd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Deck
+    second: {fileID: 2100000, guid: 460532a669fc1e248990ecba16308778, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Entrance
+    second: {fileID: 2100000, guid: 326a172b38657c247b986631b4961cff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_EntranceFront
+    second: {fileID: 2100000, guid: dfeec3954df38e3489e6fe7faa814851, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Extinguisher
+    second: {fileID: 2100000, guid: 65b50ec13308e304281ef4b2e57381f3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Extinguisher_Far
+    second: {fileID: 2100000, guid: 95eba90d028fb49458b20d0cce96de55, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Floor
+    second: {fileID: 2100000, guid: 896152faed7830e49b55686233408e8e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_FloorBits
+    second: {fileID: 2100000, guid: 556f20a5577fec144b7b6fdcae77ea13, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_FloorBits_Far
+    second: {fileID: 2100000, guid: 38ed5b72e75351a4fb314e73c65b47ca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Glow
+    second: {fileID: 2100000, guid: 2bb4400e5eb87f548a4aeef07bc3ee7f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Jack
+    second: {fileID: 2100000, guid: e748912ad99669c4ab94fd1d947108aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Jack_Far
+    second: {fileID: 2100000, guid: 3ea3f315067bbb1488bd426f6ac8f929, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Meter
+    second: {fileID: 2100000, guid: c3edf78977f0cb143924cd37c2ae29d5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Meter_Far
+    second: {fileID: 2100000, guid: 4b48125337c032b4faac63a957a87c4c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_OpenRack
+    second: {fileID: 2100000, guid: c5965641d560b63408ecf215aa2705fb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_OpenRack_Far
+    second: {fileID: 2100000, guid: cae4544d90ae55f4697ccfc1af81a3fd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Posters
+    second: {fileID: 2100000, guid: 1aa57d89e4674624eb20656c851826c3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Posters_Far
+    second: {fileID: 2100000, guid: 058762740d29fdd4987c3b987ce4fc23, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Print
+    second: {fileID: 2100000, guid: ce800afa948e1a343ad6f400c44acde5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Shutter
+    second: {fileID: 2100000, guid: 3e602861c6317314897b2526e3002b60, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Shutter_Far
+    second: {fileID: 2100000, guid: 337b9672d8338d147993945e932479a5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_SideCart
+    second: {fileID: 2100000, guid: e60e12bfb23c5b443a2d820e15270372, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_SideCart_Far
+    second: {fileID: 2100000, guid: 009de0163bbc5e94e9193fb3af8c012f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Tile_Alloy
+    second: {fileID: 2100000, guid: d6904710d72807f408a0428676d629ab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Tile_Black
+    second: {fileID: 2100000, guid: 0b827bdbfd53ca6479a07c8d4615409b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Tile_Brass
+    second: {fileID: 2100000, guid: d2de956b116e25c41a16e0befbaa72b3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Tile_Cream
+    second: {fileID: 2100000, guid: 01641632608bf0c429477c50609d14a4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Tile_Face
+    second: {fileID: 2100000, guid: 4545b1b100a076a4dae46df3d5151107, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Tile_Galv
+    second: {fileID: 2100000, guid: 44fe28b9823ab6647aeb49b169152fdb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Tile_Ink
+    second: {fileID: 2100000, guid: eac81b0a1f2e3864ab3e685b602fc8e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Tile_Iron
+    second: {fileID: 2100000, guid: d888caf64c59b7c439450f51ba597b78, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Tile_Precast
+    second: {fileID: 2100000, guid: cee8e032ebd5cc340962a89db6bbd984, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Tile_Red
+    second: {fileID: 2100000, guid: f84b8ea8a250ac145a2c96ddaf474355, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Tile_Rubber
+    second: {fileID: 2100000, guid: e107338e216349346bf4196387afbf98, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Tile_Slate
+    second: {fileID: 2100000, guid: 950378333e6256c43b805e22408ad7e3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Tile_Steel
+    second: {fileID: 2100000, guid: a218c019226ea3f4fb719ad8f96e36ec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Tires
+    second: {fileID: 2100000, guid: 181b3900d7b956443aeae85b3f9f7a30, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Tires_Far
+    second: {fileID: 2100000, guid: 709a97a01edd0a741a92e99ae5855fc1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_TopBits
+    second: {fileID: 2100000, guid: c3dccb5d3ac1dfd45bacfe828606cdc0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_TopBits_Far
+    second: {fileID: 2100000, guid: 9c8213926ff29ae41b5faa20d019375e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Wiring
+    second: {fileID: 2100000, guid: 2c6a9d683f1b0004dac37e17e4a458af, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_Wiring_Far
+    second: {fileID: 2100000, guid: ef03fd4047ad4c84fa6be6d26c79888a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_WorkshopTools
+    second: {fileID: 2100000, guid: d1f2ab32517e9d544964e00e58043b7d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_WorkshopTools_Far
+    second: {fileID: 2100000, guid: 950cf9ca4b6008343b2bb5326d9efc05, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_E3_WorkshopWall
+    second: {fileID: 2100000, guid: f8bd9f2b27c82114bb685df88a4492c9, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages:
+    - 0.25
+    - 0.125
+    - 0.01
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 1
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 0
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21018, guid: 0000000000000000e000000000000000, type: 0}
