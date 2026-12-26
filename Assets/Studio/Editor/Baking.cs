@@ -59,8 +59,10 @@ namespace Studio
                 foreach (var (part, flags, shadows) in parts)
                 {
                     GameObjectUtility.SetStaticEditorFlags(part.gameObject, flags); part.shadowCastingMode = shadows; part.forceRenderingOff = false;
-                    Forget(part.gameObject, "m_StaticEditorFlags"); Forget(part, "m_CastShadows");
+                    // an import during the bake writes the passing values down as overrides: told the old ones first, or the first Forget would bring the passing ones back
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(part.gameObject); PrefabUtility.RecordPrefabInstancePropertyModifications(part);
                 }
+                foreach (var (part, _, _) in parts) { Forget(part.gameObject, "m_StaticEditorFlags"); Forget(part, "m_CastShadows"); }
                 Redraw();
             };
         }
