@@ -14,7 +14,7 @@ namespace Studio
             var importer = (TextureImporter)assetImporter;
             var name = System.IO.Path.GetFileNameWithoutExtension(assetPath);
             importer.textureType = name.EndsWith("_Normal") ? TextureImporterType.NormalMap : TextureImporterType.Default;
-            importer.sRGBTexture = name.EndsWith("_BaseMap");
+            importer.sRGBTexture = name.EndsWith("_BaseMap") || name.EndsWith("_Emissive");
             importer.alphaIsTransparency = false;
             importer.maxTextureSize = 4096;
             importer.anisoLevel = 8;

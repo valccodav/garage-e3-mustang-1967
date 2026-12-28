@@ -25,6 +25,7 @@ namespace Studio
             var car = table.transform.GetChild(0); var parts = car.GetComponentsInChildren<MeshRenderer>().Where(p => p.name != ContactShadow.Name).ToArray();
             foreach (var part in parts) { part.renderingLayerMask = Groups(part); EditorUtility.SetDirty(part); }
             var shadow = ContactShadow.Bake(table, car); var lamps = ShadowCones.Fit(table, car);
+            foreach (var shadows in Object.FindObjectsByType<LampShadows>()) shadows.Watch(table);      // the car may have brought headlights of its own
             EditorSceneManager.MarkSceneDirty(car.gameObject.scene);
             return $"{car.name}: {parts.Length} parts sorted, {shadow}, the shadows of {lamps} area lamps fitted";
         }

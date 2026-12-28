@@ -47,6 +47,7 @@ namespace Studio
         {
             var table = Object.FindAnyObjectByType<Turntable>(); if (table == null) return () => { };
             var parts = table.GetComponentsInChildren<MeshRenderer>().Select(p => (part: p, flags: GameObjectUtility.GetStaticEditorFlags(p.gameObject), shadows: p.shadowCastingMode)).ToArray();
+            var lamps = table.GetComponentsInChildren<Light>().Where(l => l.enabled).ToArray(); foreach (var lamp in lamps) lamp.enabled = false;      // its headlights would leave a pool on the mirrored floor that never turns
             foreach (var (part, _, shadows) in parts)
             {
                 GameObjectUtility.SetStaticEditorFlags(part.gameObject, StaticEditorFlags.ReflectionProbeStatic);     // the baker looks at nothing else
@@ -63,6 +64,7 @@ namespace Studio
                     PrefabUtility.RecordPrefabInstancePropertyModifications(part.gameObject); PrefabUtility.RecordPrefabInstancePropertyModifications(part);
                 }
                 foreach (var (part, _, _) in parts) { Forget(part.gameObject, "m_StaticEditorFlags"); Forget(part, "m_CastShadows"); }
+                foreach (var lamp in lamps) { lamp.enabled = true; PrefabUtility.RecordPrefabInstancePropertyModifications(lamp); Forget(lamp, "m_Enabled"); }
                 Redraw();
             };
         }
@@ -71,7 +73,7 @@ namespace Studio
         static void Forget(Object what, string name)
         {
             var source = PrefabUtility.GetCorrespondingObjectFromSource(what); var here = new SerializedObject(what).FindProperty(name);
-            if (source != null && here.prefabOverride && here.intValue == new SerializedObject(source).FindProperty(name).intValue) PrefabUtility.RevertPropertyOverride(here, InteractionMode.AutomatedAction);
+            if (source != null && here.prefabOverride && SerializedProperty.DataEquals(here, new SerializedObject(source).FindProperty(name))) PrefabUtility.RevertPropertyOverride(here, InteractionMode.AutomatedAction);
         }
 
         static void Redraw() { foreach (var lamp in Object.FindObjectsByType<HDAdditionalLightData>()) lamp.RequestShadowMapRendering(); }

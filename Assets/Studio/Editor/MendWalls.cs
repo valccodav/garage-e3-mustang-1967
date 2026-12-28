@@ -26,15 +26,9 @@ namespace Studio
         static void Clear(MeshFilter filter)
         {
             var mesh = filter.sharedMesh; var points = mesh.vertices.Select(filter.transform.TransformPoint).ToArray();
-
-            // corners that share a place belong together, and so do the corners of a triangle: what hangs together is a piece
-            var piece = new int[points.Length]; var places = new Dictionary<Vector3Int, int>();
-            for (var i = 0; i < piece.Length; i++) { var place = Vector3Int.RoundToInt(points[i] * 20000); if (!places.TryGetValue(place, out piece[i])) places[place] = piece[i] = i; }
-            int Of(int i) { while (piece[i] != i) i = piece[i] = piece[piece[i]]; return i; }
-            foreach (var t in Enumerable.Range(0, mesh.subMeshCount).Select(mesh.GetTriangles)) for (var i = 0; i < t.Length; i += 3) { piece[Of(t[i])] = Of(t[i + 1]); piece[Of(t[i])] = Of(t[i + 2]); }
-
-            var strips = new HashSet<int>(Enumerable.Range(0, points.Length).GroupBy(Of).Where(g => Strip(g.Select(i => points[i]))).Select(g => g.Key));
-            if (strips.Count > 0) Keep(mesh, Enumerable.Range(0, points.Length).Where(i => !strips.Contains(Of(i))).ToArray());
+            var piece = MeshPieces.Of(points, Enumerable.Range(0, mesh.subMeshCount).Select(mesh.GetTriangles));
+            var strips = new HashSet<int>(Enumerable.Range(0, points.Length).GroupBy(i => piece[i]).Where(g => Strip(g.Select(i => points[i]))).Select(g => g.Key));
+            if (strips.Count > 0) Keep(mesh, Enumerable.Range(0, points.Length).Where(i => !strips.Contains(piece[i])).ToArray());
         }
 
         static bool Strip(IEnumerable<Vector3> points)

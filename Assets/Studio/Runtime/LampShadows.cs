@@ -28,10 +28,16 @@ namespace Studio
         {
             if (_turntable == null) _turntable = FindAnyObjectByType<Turntable>();
             _lamps.Clear();
-            foreach (var lamp in GetComponentsInChildren<HDAdditionalLightData>())
-                if (lamp.shadowUpdateMode == ShadowUpdateMode.OnDemand && lamp.GetComponent<Light>().shadows != LightShadows.None) _lamps.Add(lamp);
+            Take(this); if (_turntable != null) Take(_turntable);
             if (_turntable != null) _turntable.Turned += Refresh;
             Refresh();
+        }
+
+        /// <summary>The lamps under an object: the hall's own, and those of the car on the platform, its headlights.</summary>
+        void Take(Component from)
+        {
+            foreach (var lamp in from.GetComponentsInChildren<HDAdditionalLightData>(true))      // also those that are switched on later
+                if (lamp.shadowUpdateMode == ShadowUpdateMode.OnDemand && lamp.GetComponent<Light>().shadows != LightShadows.None) _lamps.Add(lamp);
         }
 
         void OnDisable()
@@ -45,7 +51,7 @@ namespace Studio
             for (var i = Mathf.Min(_left, Application.isPlaying ? _mapsPerFrame : _lamps.Count); i > 0; i--, _left--)
             {
                 var lamp = _lamps[_next = (_next + 1) % _lamps.Count];
-                if (lamp != null) lamp.RequestShadowMapRendering();
+                if (lamp != null && lamp.isActiveAndEnabled) lamp.RequestShadowMapRendering();
             }
         }
     }

@@ -1,7 +1,5 @@
 using System.IO;
 using System.Linq;
-using Unity.Collections;
-using Unity.Jobs;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -17,8 +15,8 @@ namespace Studio
     {
         public const string Name = "Contact shadow";
         const string Folder = "Assets/Car/Shadow";
-        const int Long = 256, Short = 128, Rays = 256, Layer = 31;
-        const float Margin = .45f, Lift = .014f, Reach = 4f;
+        const int Long = 256, Short = 128, Rays = 256;
+        const float Margin = .45f, Lift = .018f, Reach = 4f;
 
         public static string Bake(Turntable table, Transform car)
         {
@@ -28,56 +26,13 @@ namespace Studio
             box.Expand(new Vector3(Margin * 2, 0, Margin * 2));
             var alongZ = box.size.z > box.size.x; var width = alongZ ? Short : Long; var height = alongZ ? Long : Short;
 
-            var copies = parts.Select(Solid).ToArray(); Physics.SyncTransforms();
-            var dark = Blur(Occlusion(box, width, height), width, height);
-            foreach (var copy in copies) Object.DestroyImmediate(copy);
+            var points = Enumerable.Range(0, width * height).Select(i => new Vector3(Mathf.Lerp(box.min.x, box.max.x, (i % width + .5f) / width), Lift, Mathf.Lerp(box.min.z, box.max.z, (i / width + .5f) / height))).ToArray();
+            float[] dark; using (var things = new Occlusion(parts)) dark = Occlusion.Blur(things.At(points, Vector3.up, Rays, Reach, false), width, height);
 
             var picture = Save(dark, width, height, car.name); var patch = Patch(car, box, Paint(picture, car.name));
             table.Angle = angle;
             EditorUtility.SetDirty(patch);
             return $"a contact shadow of {box.size.x:0.0} x {box.size.z:0.0} m";
-        }
-
-        static GameObject Solid(MeshFilter part)
-        {
-            var copy = new GameObject(part.name) { layer = Layer, hideFlags = HideFlags.HideAndDontSave };
-            copy.transform.SetPositionAndRotation(part.transform.position, part.transform.rotation); copy.transform.localScale = part.transform.lossyScale;
-            copy.AddComponent<MeshCollider>().sharedMesh = part.sharedMesh;
-            return copy;
-        }
-
-        /// <summary>How much of the hall each point of the platform does not see because of the car: 0 in the open, 1 closed in.</summary>
-        static float[] Occlusion(Bounds box, int width, int height)
-        {
-            var result = new float[width * height]; var query = new QueryParameters(1 << Layer, false, QueryTriggerInteraction.Ignore, true);
-            using var rays = new NativeArray<RaycastCommand>(width * Rays, Allocator.TempJob); using var hits = new NativeArray<RaycastHit>(width * Rays, Allocator.TempJob);
-            var commands = rays; var random = new System.Random(1);
-            for (var y = 0; y < height; y++)
-            {
-                for (var x = 0; x < width; x++)
-                {
-                    var point = new Vector3(Mathf.Lerp(box.min.x, box.max.x, (x + .5f) / width), Lift, Mathf.Lerp(box.min.z, box.max.z, (y + .5f) / height)); var spin = (float)random.NextDouble();
-                    for (var i = 0; i < Rays; i++)
-                    {
-                        // more rays go up than along the floor, as light counts by the cosine
-                        var turn = 2 * Mathf.PI * Mathf.Repeat(i * .618034f + spin, 1); var r = Mathf.Sqrt((i + .5f) / Rays);
-                        commands[x * Rays + i] = new RaycastCommand(point, new Vector3(r * Mathf.Cos(turn), Mathf.Sqrt(1 - r * r), r * Mathf.Sin(turn)), query, Reach);
-                    }
-                }
-                RaycastCommand.ScheduleBatch(rays, hits, 256).Complete();
-                for (var x = 0; x < width; x++) { var closed = 0; for (var i = 0; i < Rays; i++) if (hits[x * Rays + i].colliderEntityId != EntityId.None) closed++; result[y * width + x] = closed / (float)Rays; }
-            }
-            return result;
-        }
-
-        static float[] Blur(float[] v, int width, int height)
-        {
-            float At(int x, int y) => v[Mathf.Clamp(y, 0, height - 1) * width + Mathf.Clamp(x, 0, width - 1)];
-            var result = new float[v.Length];
-            for (var y = 0; y < height; y++)
-                for (var x = 0; x < width; x++)
-                    result[y * width + x] = (At(x, y) * 4 + 2 * (At(x - 1, y) + At(x + 1, y) + At(x, y - 1) + At(x, y + 1)) + At(x - 1, y - 1) + At(x + 1, y - 1) + At(x - 1, y + 1) + At(x + 1, y + 1)) / 16;
-            return result;
         }
 
         static Texture2D Save(float[] dark, int width, int height, string car)
