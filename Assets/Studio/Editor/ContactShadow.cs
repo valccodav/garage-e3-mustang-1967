@@ -16,7 +16,7 @@ namespace Studio
         public const string Name = "Contact shadow";
         const string Folder = "Assets/Car/Shadow";
         const int Long = 256, Short = 128, Rays = 256;
-        const float Margin = .45f, Lift = .018f, Reach = 4f;
+        const float Margin = .45f, Lift = .008f, Reach = 4f;      // Lift: 4 mm over the top of the platform
 
         public static string Bake(Turntable table, Transform car)
         {
